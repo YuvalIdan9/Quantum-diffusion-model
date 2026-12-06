@@ -1,20 +1,8 @@
-"""
-Standalone plotting script — Test Fidelity vs. Training Dataset Size.
-
-Supports both single-run and multi-run results files:
-  • Single run per (model, size)  → plain line + markers.
-  • Multiple runs per (model, size) → mean line + shaded ±1 std band.
-
-Usage
------
-Run directly to regenerate the plot from an existing results folder:
-
-    python plot_fidelity.py  [path/to/fidelity_results.jsonl]
-"""
+"""Plot test fidelity against dataset size from a sweep results file."""
 
 import json
 import os
-import sys
+import argparse
 from collections import defaultdict
 
 import numpy as np
@@ -205,9 +193,6 @@ def plot_fidelity_vs_dataset_size(results_file: str,
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        RESULTS_FILE = sys.argv[1]
-    else:
-        RESULTS_FILE = r"D:\ShareLaptop\phd\github\Quanutm-diffusion-model\diffusion_outputs\16-03-2026_12-40-23\fidelity_results.jsonl"
-
-    plot_fidelity_vs_dataset_size(RESULTS_FILE)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("results_file", help="Path to fidelity_results.jsonl")
+    plot_fidelity_vs_dataset_size(parser.parse_args().results_file)

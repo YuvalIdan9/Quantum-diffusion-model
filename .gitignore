@@ -69,3 +69,6 @@ multi_qubit/sweep_epochs_fidelity.py
 multi_qubit_light_dataset/epoch_sweep_saved_d04_eps012_light/
 multi_qubit_light_dataset/sweep_d_fidelity.py
 multi_qubit_light_dataset/sweep_epochs_fidelity.py
+.venv/
+.pytest_cache/
+single_qubit_smoke.png

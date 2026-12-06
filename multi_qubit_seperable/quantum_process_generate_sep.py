@@ -72,7 +72,7 @@ def generate_state_d(num_samples, d):
 
 def evolve(rho, epsilon, index):
     max_len = max(len(row) for row in index)
-    iteration = cp.full((len(index) , max_len), 0 ,dtype=cp.float64)
+    iteration = cp.full((len(index) , max_len), 0, dtype=cp.int64)
     for i in range(len(index)):
            iteration[i,:len(index[i])] = index[i]
 

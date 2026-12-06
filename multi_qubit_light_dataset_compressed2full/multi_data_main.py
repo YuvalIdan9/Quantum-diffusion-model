@@ -1,26 +1,4 @@
-"""
-Train multiple models across dataset sizes and plot all results together.
-
-What this file does:
-1. generates same datasets for all model. amount of datasets (and points on graph) defined by ``dataset_points_n``
-    for example, for the following inputs:
-        dataset_size_min=1000,
-        dataset_size_max=3000,
-        dataset_points_n=3,
-    Three datasets would be created, with sizes of: 1000, 2000, 3000.
-
-2. Runs training for every ``(<model name>, <dataset size>)`` pair.
-3. Saves each run to:
-   ``diffusion_outputs/<timestamp>/<model_name>/dataset N``.
-4. Records per-run fidelity in:
-   ``diffusion_outputs/<timestamp>/fidelity_results.jsonl``.
-5. Builds one combined plot (one line per model):
-   ``diffusion_outputs/<timestamp>/fidelity_vs_dataset_size.png``.
-
-To regenerate the plot without retraining, edit and run
-``plot_fidelity_vs_sample_size`` directly.
-
-"""
+"""Compare models using nested subsets of a shared dataset."""
 
 import os
 import json

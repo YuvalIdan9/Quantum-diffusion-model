@@ -6,7 +6,7 @@ from torch.utils.data import DataLoader
 
 from Configurations import Config, RunParams
 
-from multi_qubit_seperable.data_class import MyDataset
+from data_class import MyDataset
 from quantum_process_generate_sep import generate_data_d
 
 from Trainer import Trainer

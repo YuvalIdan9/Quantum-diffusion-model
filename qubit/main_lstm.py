@@ -5,11 +5,15 @@ from print_vec import print_sequance
 from lstm_model import AffineLSTMModel, train_model
 from torch.utils.data import TensorDataset, DataLoader
 from generate_data import generate_data
-import os
+import argparse
 import matplotlib.pyplot as plt
 
-d = [50, 100, 200, 300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500]
-N_RUNS = 10
+parser = argparse.ArgumentParser(description="Train and evaluate the single-qubit LSTM.")
+parser.add_argument("--smoke", action="store_true", help="Train for one epoch on 10 trajectories.")
+smoke = parser.parse_args().smoke
+
+d = [10] if smoke else [50, 100, 200, 300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500]
+N_RUNS = 1 if smoke else 10
 successes = []
 print(torch.cuda.is_available())
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -27,9 +31,9 @@ for data_set_size in d:
         batch_size = 64
         train_data = train_data
         train_loader = DataLoader(train_data.flip(1), batch_size=batch_size, shuffle=True)
-        train_model(model, train_loader)
+        train_model(model, train_loader, num_epochs=1 if smoke else 250)
         test_data = torch.flip(test_data, [1])
-        initial_state = test_data[:, 0, :]
+        initial_state = test_data[:, 0, :].to(device)
 
         model.eval()
         model.reset_states()
@@ -58,7 +62,7 @@ for data_set_size in d:
         run_fidelities.append(fid_val)
         print(f"  d = {data_set_size}, run {run + 1}/{N_RUNS}  ->  fidelity = {fid_val:.6f}")
 
-        if data_set_size == d[-1] and run == N_RUNS - 1:
+        if not smoke and data_set_size == d[-1] and run == N_RUNS - 1:
             n_show = min(prediction_state.size(0), 6)
             for i in range(n_show):
                 print_sequance(test_data[i], predict[i], title=f"Sample {i + 1}")
@@ -95,4 +99,7 @@ for spine in ax.spines.values():
     spine.set_visible(True)
     spine.set_color('#cbd5e1')
 plt.tight_layout()
-plt.show()
+if smoke:
+    fig.savefig("single_qubit_smoke.png")
+else:
+    plt.show()

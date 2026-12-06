@@ -1,31 +1,4 @@
-"""
-Train multiple models across dataset sizes and plot all results together.
-Repeated-runs variant: every (model, dataset-size) pair is trained num_runs
-times on the SAME dataset. The final plot shows mean ± std across those runs.
-
-How datasets are handled
-------------------------
-  multi_data_main       – generates ONE max-size dataset, slices it for every
-                          smaller size (all sizes share the same samples).
-  multi_data_fresh_main – generates a FRESH, independent dataset for every
-                          size point the first time that size is trained, then
-                          REUSES it for all subsequent runs at that size.
-                          Only the model weights are re-initialised each run.
-
-What this file does
--------------------
-1. For each dataset size the dataset is generated once and cached.
-2. Each (model, size) pair is trained ``num_runs`` times.
-3. Saves each run to:
-   ``diffusion_outputs/<timestamp>/<model_name>/dataset N/run_<k>``.
-4. Records every run's fidelity in:
-   ``diffusion_outputs/<timestamp>/fidelity_results.jsonl``.
-5. Builds one combined plot (mean ± std band per model):
-   ``diffusion_outputs/<timestamp>/fidelity_vs_dataset_size.png``.
-
-To regenerate the plot without retraining, call:
-    plot_fidelity_vs_dataset_size(r"diffusion_outputs/<timestamp>/fidelity_results.jsonl")
-"""
+"""Repeat training on one independently generated dataset per size."""
 
 import csv
 import os
