@@ -1,5 +1,7 @@
 # Quantum Diffusion Model
 
+**Paper:** Yuval Idan, Ofek Nourian, Elad Mentovich, Taylor L. Patti, and Eliahu Cohen (2026). [*Quantum Error Mitigation with Diffusion-Like Models*](https://arxiv.org/abs/2608.05382). arXiv:2608.05382 [quant-ph].
+
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white" alt="Python 3.11"/>
   <img src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch"/>
@@ -8,7 +10,7 @@
   <img src="https://img.shields.io/badge/CUDA-12.x-76B900?logo=nvidia&logoColor=white" alt="CUDA 12"/>
 </p>
 
-This repository accompanies [*Quantum Error Mitigation with Diffusion-Like Models*](https://arxiv.org/abs/2608.05382). Can a neural network recover a useful estimate of a quantum state after noise has erased some of its information? We study this question on simulated trajectories, where the initial state is known and reconstruction fidelity can be measured directly.
+Can a neural network recover a useful estimate of a quantum state after noise has erased some of its information? We study this question on simulated trajectories, where the initial state is known and reconstruction fidelity can be measured directly.
 
 <p align="center">
   <img src="readme_res/from right to left, noisy pred and gt.png" alt="Noisy input, model prediction, and ground truth density matrices" width="90%"/>
