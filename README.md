@@ -1,8 +1,56 @@
 # Quantum Diffusion Model
 
-These experiments train neural networks to estimate an initial quantum state from simulated weak-measurement trajectories. The simulator starts with a known state, adds noise over a sequence of steps, and supplies the original state as a reference for evaluation. Fidelity measures how closely a prediction matches its reference.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white" alt="Python 3.11"/>
+  <img src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch"/>
+  <img src="https://img.shields.io/badge/License-Academic--NC-red" alt="License: Academic NC"/>
+  <img src="https://img.shields.io/badge/Status-Research-yellow" alt="Status: Research"/>
+  <img src="https://img.shields.io/badge/CUDA-12.x-76B900?logo=nvidia&logoColor=white" alt="CUDA 12"/>
+</p>
 
-The single-qubit LSTM works with three-component Bloch vectors. The multi-qubit models work with density matrices, storing real and imaginary parts in separate channels. One experiment takes only the local state of each qubit and predicts a global state. Its fidelity measures reconstruction on the simulated data distribution. Local states alone do not uniquely determine the global state.
+This repository accompanies [*Quantum Error Mitigation with Diffusion-Like Models*](https://arxiv.org/abs/2608.05382). Can a neural network recover a useful estimate of a quantum state after noise has erased some of its information? We study this question on simulated trajectories, where the initial state is known and reconstruction fidelity can be measured directly.
+
+<p align="center">
+  <img src="readme_res/from right to left, noisy pred and gt.png" alt="Noisy input, model prediction, and ground truth density matrices" width="90%"/>
+</p>
+
+*Example reconstruction comparing the noisy state, the model prediction, and the original state.*
+
+## How the experiments work
+
+**Forward process.** Starting from a pure state, the simulator applies weak measurements in randomly selected Pauli bases. The interaction strength ε controls the disturbance at each step. The resulting trajectory follows ρ₀ → ρ₁ → … → ρₜ, from the initial state to a noisier state.
+
+**Learned denoising.** The models use examples from this simulated channel to estimate earlier states. The LSTM learns the sequence in reverse. The diffusion models represent a density matrix as two image channels, one real and one imaginary. Their default objective combines a fidelity penalty with an elementwise reconstruction loss:
+
+```text
+loss = w_fid × (1 − fidelity) + w_L1 × L1_error
+```
+
+| Experiment directory | What the model learns |
+|---|---|
+| [Single qubit](qubit/) | An LSTM reconstructs a trajectory of three-component Bloch vectors. |
+| [Full matrix](multi_qubit/) | An LSTM or denoiser uses full density matrices, which retain correlations between qubits. |
+| [Local to global](multi_qubit_light_dataset_compressed2full/) | A model takes one reduced 2 × 2 matrix per qubit and estimates the global state. Local states alone do not determine the correlations, so fidelity depends on the training distribution. |
+| [Separable states](multi_qubit_seperable/) | An LSTM learns trajectories of separable registers, providing a comparison with the entangled-state experiments. |
+
+### Model architectures
+
+The attention U-Net combines local convolutional features across resolutions through skip connections. The vision transformer divides the matrix representation into patches and uses attention between them. The diagrams show the building blocks used by each denoiser.
+
+<p align="center">
+  <img src="readme_res/enhanced-unet block architecture.png" alt="Enhanced U-Net Block" width="45%"/>
+  &nbsp;&nbsp;
+  <img src="readme_res/visiontransform block archtecture.png" alt="Vision Transformer Block" width="45%"/>
+</p>
+<p align="center"><em>Left: Enhanced U-Net block with attention. &nbsp; Right: Vision Transformer block.</em></p>
+
+### Fidelity versus training set size
+
+The dataset-size sweeps measure how reconstruction fidelity on held-out states changes as more training trajectories become available. The figure shows the average across evaluation examples.
+
+<p align="center">
+  <img src="readme_res/average fid as a function of training set size.png" alt="Fidelity vs. Dataset Size" width="60%"/>
+</p>
 
 ## First run on CPU
 
@@ -69,12 +117,6 @@ python multi_qubit_light_dataset_compressed2full/plot_fidelity.py path/to/fideli
 ```
 
 The PNG is written beside the input file. For repeated runs, the curve shows the mean and the band shows one standard deviation.
-
-![Example density matrices for a noisy input, model prediction, and reference state](readme_res/from%20right%20to%20left,%20noisy%20pred%20and%20gt.png)
-
-![Average fidelity across training dataset sizes](readme_res/average%20fid%20as%20a%20function%20of%20training%20set%20size.png)
-
-Architecture diagrams: [attention U-Net](readme_res/enhanced-unet%20block%20architecture.png) and [vision transformer](readme_res/visiontransform%20block%20archtecture.png).
 
 ## License and citation
 
