@@ -20,10 +20,9 @@ subject to the following conditions:
    that uses, builds upon, or is informed by this Software must cite the
    following paper:
 
-       [Citation placeholder — paper not yet submitted.
-        This field will be updated upon publication.]
-
-   A suggested BibTeX entry will be provided at that time.
+       Yuval Idan, Ofek Nourian, Elad Mentovich, Taylor L. Patti, and
+       Eliahu Cohen. Quantum Error Mitigation with Diffusion-Like Models.
+       arXiv:2608.05382 [quant-ph] (2026). https://arxiv.org/abs/2608.05382
 
 3. ATTRIBUTION
    Redistributions of the Software, in source or binary form, must retain

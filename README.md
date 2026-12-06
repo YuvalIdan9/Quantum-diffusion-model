@@ -78,4 +78,6 @@ Architecture diagrams: [attention U-Net](readme_res/enhanced-unet%20block%20arch
 
 ## License and citation
 
-The [Academic Non-Commercial License](LICENSE) specifies the permitted uses and paper citation requirement. To identify the software version used in an experiment, record the repository URL and the commit from `git rev-parse HEAD`.
+For academic use, cite Yuval Idan, Ofek Nourian, Elad Mentovich, Taylor L. Patti, and Eliahu Cohen (2026), [*Quantum Error Mitigation with Diffusion-Like Models*, arXiv:2608.05382](https://arxiv.org/abs/2608.05382).
+
+See the [Academic Non-Commercial License](LICENSE) for permitted uses. To identify the software version used in an experiment, record the repository URL and the commit from `git rev-parse HEAD`.
