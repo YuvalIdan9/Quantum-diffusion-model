@@ -1,0 +1,9 @@
+numpy
+cupy-cuda12x
+pytest
+tensorboard
+TensorFlow
+linalg
+matplotlib
+seaborn
+pandas
